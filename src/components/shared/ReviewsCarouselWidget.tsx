@@ -211,8 +211,11 @@ export default function ReviewsCarouselWidget() {
 
     return () => {
       clearInterval(checkInterval);
+      initialized.current = false;
       if (typeof document !== 'undefined') {
-        const popups = document.querySelectorAll('.reviews-popup, [class*="reviews-popup"], [class*="reviewsio-"]');
+        const popups = document.querySelectorAll(
+          '.R-GlobalModal, .js-widgetModal, .js-modal-container, [id^="js-popup--"], .reviews-popup, [class*="reviews-popup"], [class*="reviewsio-"]'
+        );
         popups.forEach(el => el.remove());
       }
     };

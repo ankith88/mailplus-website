@@ -58,17 +58,20 @@ export default function BecomeAFranchiseePage() {
     "areaServed": [
       "Arncliffe, NSW",
       "Hunter Valley, NSW",
+      "Illawarra, NSW",
       "Macquarie Park, NSW",
       "Newcastle, NSW",
       "Northern Beaches, NSW",
-      "Waterloo, NSW",
+      "Surry Hills, NSW",
       "Barton, ACT",
       "Canberra Airport, ACT",
+      "Browns Plains, QLD",
       "Darra, QLD",
+      "East Brisbane, QLD",
       "Townsville, QLD",
+      "Airport West, VIC",
       "Geelong, VIC",
       "Hallam, VIC",
-      "Hoppers Crossing, VIC",
       "Sunshine, VIC",
       "Lalor, VIC",
       "Launceston, TAS",
@@ -192,7 +195,7 @@ export default function BecomeAFranchiseePage() {
       <p>We currently have a range of territories available across Australia. Find a location that suits you and enquire about it directly — your enquiry can reference the specific franchise you're interested in.</p>
     </div>
       <div className="fr-state-group">
-        <div className="fr-state-head"><span className="fr-state-badge">NSW</span><span className="fr-state-count">6 territories</span></div>
+        <div className="fr-state-head"><span className="fr-state-badge">NSW</span><span className="fr-state-count">7 territories</span></div>
         <div className="fr-card-grid">
           <div className="fr-card">
             <div className="fr-card-loc"><span className="fr-pin">📍</span>Arncliffe</div>
@@ -201,6 +204,10 @@ export default function BecomeAFranchiseePage() {
           <div className="fr-card">
             <div className="fr-card-loc"><span className="fr-pin">📍</span>Hunter Valley</div>
             <a href="#enquire" className="fr-card-cta" data-location="Hunter Valley, NSW">Enquire about Hunter Valley →</a>
+          </div>
+          <div className="fr-card">
+            <div className="fr-card-loc"><span className="fr-pin">📍</span>Illawarra</div>
+            <a href="#enquire" className="fr-card-cta" data-location="Illawarra, NSW">Enquire about Illawarra →</a>
           </div>
           <div className="fr-card">
             <div className="fr-card-loc"><span className="fr-pin">📍</span>Macquarie Park</div>
@@ -215,8 +222,8 @@ export default function BecomeAFranchiseePage() {
             <a href="#enquire" className="fr-card-cta" data-location="Northern Beaches, NSW">Enquire about Northern Beaches →</a>
           </div>
           <div className="fr-card">
-            <div className="fr-card-loc"><span className="fr-pin">📍</span>Waterloo</div>
-            <a href="#enquire" className="fr-card-cta" data-location="Waterloo, NSW">Enquire about Waterloo →</a>
+            <div className="fr-card-loc"><span className="fr-pin">📍</span>Surry Hills</div>
+            <a href="#enquire" className="fr-card-cta" data-location="Surry Hills, NSW">Enquire about Surry Hills →</a>
           </div>
         </div>
       </div>
@@ -234,11 +241,19 @@ export default function BecomeAFranchiseePage() {
         </div>
       </div>
       <div className="fr-state-group">
-        <div className="fr-state-head"><span className="fr-state-badge">QLD</span><span className="fr-state-count">2 territories</span></div>
+        <div className="fr-state-head"><span className="fr-state-badge">QLD</span><span className="fr-state-count">4 territories</span></div>
         <div className="fr-card-grid">
+          <div className="fr-card">
+            <div className="fr-card-loc"><span className="fr-pin">📍</span>Browns Plains</div>
+            <a href="#enquire" className="fr-card-cta" data-location="Browns Plains, QLD">Enquire about Browns Plains →</a>
+          </div>
           <div className="fr-card">
             <div className="fr-card-loc"><span className="fr-pin">📍</span>Darra</div>
             <a href="#enquire" className="fr-card-cta" data-location="Darra, QLD">Enquire about Darra →</a>
+          </div>
+          <div className="fr-card">
+            <div className="fr-card-loc"><span className="fr-pin">📍</span>East Brisbane</div>
+            <a href="#enquire" className="fr-card-cta" data-location="East Brisbane, QLD">Enquire about East Brisbane →</a>
           </div>
           <div className="fr-card">
             <div className="fr-card-loc"><span className="fr-pin">📍</span>Townsville</div>
@@ -250,16 +265,16 @@ export default function BecomeAFranchiseePage() {
         <div className="fr-state-head"><span className="fr-state-badge">VIC</span><span className="fr-state-count">5 territories</span></div>
         <div className="fr-card-grid">
           <div className="fr-card">
+            <div className="fr-card-loc"><span className="fr-pin">📍</span>Airport West</div>
+            <a href="#enquire" className="fr-card-cta" data-location="Airport West, VIC">Enquire about Airport West →</a>
+          </div>
+          <div className="fr-card">
             <div className="fr-card-loc"><span className="fr-pin">📍</span>Geelong</div>
             <a href="#enquire" className="fr-card-cta" data-location="Geelong, VIC">Enquire about Geelong →</a>
           </div>
           <div className="fr-card">
             <div className="fr-card-loc"><span className="fr-pin">📍</span>Hallam</div>
             <a href="#enquire" className="fr-card-cta" data-location="Hallam, VIC">Enquire about Hallam →</a>
-          </div>
-          <div className="fr-card">
-            <div className="fr-card-loc"><span className="fr-pin">📍</span>Hoppers Crossing</div>
-            <a href="#enquire" className="fr-card-cta" data-location="Hoppers Crossing, VIC">Enquire about Hoppers Crossing →</a>
           </div>
           <div className="fr-card">
             <div className="fr-card-loc"><span className="fr-pin">📍</span>Sunshine</div>
@@ -482,23 +497,26 @@ export default function BecomeAFranchiseePage() {
                 <optgroup label="NSW">
                   <option value="Arncliffe, NSW">Arncliffe, NSW</option>
                   <option value="Hunter Valley, NSW">Hunter Valley, NSW</option>
+                  <option value="Illawarra, NSW">Illawarra, NSW</option>
                   <option value="Macquarie Park, NSW">Macquarie Park, NSW</option>
                   <option value="Newcastle, NSW">Newcastle, NSW</option>
                   <option value="Northern Beaches, NSW">Northern Beaches, NSW</option>
-                  <option value="Waterloo, NSW">Waterloo, NSW</option>
+                  <option value="Surry Hills, NSW">Surry Hills, NSW</option>
                 </optgroup>
                 <optgroup label="ACT">
                   <option value="Barton, ACT">Barton, ACT</option>
                   <option value="Canberra Airport, ACT">Canberra Airport, ACT</option>
                 </optgroup>
                 <optgroup label="QLD">
+                  <option value="Browns Plains, QLD">Browns Plains, QLD</option>
                   <option value="Darra, QLD">Darra, QLD</option>
+                  <option value="East Brisbane, QLD">East Brisbane, QLD</option>
                   <option value="Townsville, QLD">Townsville, QLD</option>
                 </optgroup>
                 <optgroup label="VIC">
+                  <option value="Airport West, VIC">Airport West, VIC</option>
                   <option value="Geelong, VIC">Geelong, VIC</option>
                   <option value="Hallam, VIC">Hallam, VIC</option>
-                  <option value="Hoppers Crossing, VIC">Hoppers Crossing, VIC</option>
                   <option value="Sunshine, VIC">Sunshine, VIC</option>
                   <option value="Lalor, VIC">Lalor, VIC</option>
                 </optgroup>
