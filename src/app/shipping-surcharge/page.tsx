@@ -10,7 +10,8 @@ export const metadata: Metadata = {
 };
 
 const shippingRates = [
-  { date: 'November 25th 2026', express: '40.17%', premium: '31.05%', current: true },
+  { date: 'November 30th 2026', express: '39.50%', premium: '31.05%', current: true },
+  { date: 'November 25th 2026', express: '40.17%', premium: '31.05%' },
   { date: 'November 23rd 2026', express: '40.17%', premium: '30.55%' },
   { date: 'November 16th 2026', express: '39.81%', premium: '30.55%' },
   { date: 'November 9th 2026', express: '39.11%', premium: '30.55%' },
