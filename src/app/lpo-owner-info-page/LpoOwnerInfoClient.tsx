@@ -3,15 +3,16 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { submitLpoOwnerToNetSuite } from '@/lib/netsuite';
 import { ProgressModal } from '../../components/shared/ProgressModal';
-import { isValidEmail, isValidAustralianPhone } from '@/utils/validation';
+import { isValidEmail, isValidAustralianPhone, isValidABN } from '@/utils/validation';
 
 export default function LpoOwnerInfoClient() {
   const [formFields, setFormFields] = useState({
     lpoName: '',
     lpoOwnerName: '',
+    abn: '',
     email: '',
     phone: '',
-    address1: '', // Unit Number/Level
+    address1: '', // Suite/Unit Number/Level
     address2: '', // Street No. & Name
     city: '',
     state: '',
@@ -42,6 +43,7 @@ export default function LpoOwnerInfoClient() {
     autocomplete.addListener('place_changed', () => {
       const place = autocomplete.getPlace();
       if (place.geometry && place.geometry.location && place.address_components) {
+        let subpremise = '';
         let streetNumber = '';
         let route = '';
         let city = '';
@@ -49,6 +51,7 @@ export default function LpoOwnerInfoClient() {
         let zip = '';
         for (const component of place.address_components) {
           const types = component.types;
+          if (types.includes('subpremise')) subpremise = component.long_name;
           if (types.includes('street_number')) streetNumber = component.long_name;
           if (types.includes('route')) route = component.long_name;
           if (types.includes('locality')) city = component.long_name;
@@ -57,9 +60,10 @@ export default function LpoOwnerInfoClient() {
         }
 
         const street = [streetNumber, route].filter(Boolean).join(' ');
-        
+
         setFormFields((prev) => ({
           ...prev,
+          address1: subpremise || prev.address1,
           address2: street || place.formatted_address || '',
           city,
           state,
@@ -109,7 +113,7 @@ export default function LpoOwnerInfoClient() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
-    const requiredFields = ['lpoName', 'lpoOwnerName', 'email', 'phone', 'address2'];
+    const requiredFields = ['lpoName', 'lpoOwnerName', 'abn', 'email', 'phone', 'address2'];
     let hasError = false;
     const newErrors: Record<string, boolean> = {};
 
@@ -120,6 +124,11 @@ export default function LpoOwnerInfoClient() {
         hasError = true;
       }
     });
+
+    if (formFields.abn && !isValidABN(formFields.abn)) {
+      newErrors.abn = true;
+      hasError = true;
+    }
 
     if (formFields.email && !isValidEmail(formFields.email)) {
       newErrors.email = true;
@@ -141,9 +150,10 @@ export default function LpoOwnerInfoClient() {
         await submitLpoOwnerToNetSuite({
           business_name: formFields.lpoName,
           lpo_owner_name: formFields.lpoOwnerName,
+          abn: formFields.abn.trim(),
           email: formFields.email,
           phone_number: formFields.phone,
-          address1: formFields.address1,
+          address1: formFields.address1.trim(),
           address2: formFields.address2,
           city: formFields.city,
           state: formFields.state,
@@ -167,9 +177,10 @@ export default function LpoOwnerInfoClient() {
           body: JSON.stringify({
             lpoName: formFields.lpoName,
             lpoOwnerName: formFields.lpoOwnerName,
+            abn: formFields.abn.trim(),
             email: formFields.email,
             phone: formFields.phone,
-            address1: formFields.address1,
+            address1: formFields.address1.trim(),
             address2: formFields.address2,
             city: formFields.city,
             state: formFields.state,
@@ -200,7 +211,7 @@ export default function LpoOwnerInfoClient() {
     <main className="lpo-owner-page">
       <div className="lpo-container">
         <h1 className="main-text-form">Express Your Interest</h1>
-        
+
         {/* BLUF Summary Paragraph under 160 chars for AI Overview citation */}
         <p className="lpo-bluf-summary">
           MailPlus is launching a Licensed Post Office (LPO) owner partnership program in 2026 to optimize commercial logistics partnerships across Australia.
@@ -222,6 +233,28 @@ export default function LpoOwnerInfoClient() {
         </div>
 
         <form onSubmit={handleSubmit}>
+          <div className="form-label-group">
+            <label className="input-field-label" htmlFor="abn">
+              ABN<span style={{ color: 'red' }}>*</span>
+            </label>
+            <input
+              id="abn"
+              className={`input-field-default ${fieldErrors.abn ? 'input-field-error' : ''}`}
+              required
+              type="text"
+              inputMode="numeric"
+              maxLength={14}
+              placeholder="e.g. 12 345 678 901"
+              value={formFields.abn}
+              onChange={handleChange}
+            />
+            {fieldErrors.abn && (
+              <span style={{ color: '#E5484D', fontSize: '12px', marginTop: '4px', display: 'block' }}>
+                Please enter a valid 11-digit ABN
+              </span>
+            )}
+          </div>
+
           <div className="lpo-row">
             <div className="form-label-group">
               <label className="input-field-label" htmlFor="lpoName">
@@ -249,6 +282,28 @@ export default function LpoOwnerInfoClient() {
                 onChange={handleChange}
               />
             </div>
+          </div>
+
+          <div className="form-label-group">
+            <label className="input-field-label" htmlFor="abn">
+              ABN<span style={{ color: 'red' }}>*</span>
+            </label>
+            <input
+              id="abn"
+              className={`input-field-default ${fieldErrors.abn ? 'input-field-error' : ''}`}
+              required
+              type="text"
+              inputMode="numeric"
+              maxLength={14}
+              placeholder="e.g. 12 345 678 901"
+              value={formFields.abn}
+              onChange={handleChange}
+            />
+            {fieldErrors.abn && (
+              <span style={{ color: '#E5484D', fontSize: '12px', marginTop: '4px', display: 'block' }}>
+                Please enter a valid 11-digit ABN
+              </span>
+            )}
           </div>
 
           <div className="lpo-row">
@@ -290,7 +345,20 @@ export default function LpoOwnerInfoClient() {
             </div>
           </div>
 
-          <div className="lpo-row" style={{ gridTemplateColumns: '3fr 1fr' }}>
+          <div className="lpo-row" style={{ gridTemplateColumns: '1fr 2fr' }}>
+            <div className="form-label-group">
+              <label className="input-field-label" htmlFor="address1">
+                Suite / Unit / Level
+              </label>
+              <input
+                id="address1"
+                className="input-field-default"
+                type="text"
+                placeholder="e.g. Suite 2, Level 1, Unit 4"
+                value={formFields.address1}
+                onChange={handleChange}
+              />
+            </div>
             <div className="form-label-group">
               <label className="input-field-label" htmlFor="address2">
                 Street No. & Name<span style={{ color: 'red' }}>*</span>
@@ -304,18 +372,6 @@ export default function LpoOwnerInfoClient() {
                 value={formFields.address2}
                 onChange={handleAddressChange}
                 placeholder="Start typing your LPO address..."
-              />
-            </div>
-            <div className="form-label-group">
-              <label className="input-field-label" htmlFor="address1">
-                Unit / Level
-              </label>
-              <input
-                id="address1"
-                className="input-field-default"
-                type="text"
-                value={formFields.address1}
-                onChange={handleChange}
               />
             </div>
           </div>

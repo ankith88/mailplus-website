@@ -3,9 +3,9 @@ import Link from 'next/link';
 import './styles.css';
 
 export const metadata: Metadata = {
-  title: 'Surcharge | MailPlus',
+  title: 'Fuel and Logistics Surcharge',
   description:
-    'To account for variations in fuel prices and logistics industry costs, MailPlus applies a fuel and logistics surcharge to Services and Extra Services. View current and historical monthly surcharge rates.',
+    'To account for variations in fuel prices and logistics industry costs, MailPlus applies a Fuel and Logistics Surcharge to Services and Extra Services. View current and historical monthly surcharge rates.',
   alternates: { canonical: 'https://mailplus.com.au/surcharges' },
 };
 
@@ -17,15 +17,15 @@ export default function Page() {
           <div className="surcharge-wrap">
             <nav className="crumb" aria-label="Breadcrumb">
               <Link href="/">Home</Link> <span aria-hidden="true">/</span>{' '}
-              <span aria-current="page">Service Surcharge</span>
+              <span aria-current="page">Fuel and Logistics Surcharge</span>
             </nav>
             <div className="hero-eyebrow">
               <span className="dot" aria-hidden="true"></span> Pricing reference
             </div>
-            <h1>Surcharge</h1>
+            <h1>Fuel and Logistics Surcharge</h1>
 
             <p className="legal-lead">
-              To account for variations in fuel prices and logistics industry costs, MailPlus applies a fuel and logistics surcharge to Services and Extra Services, as defined in our{' '}
+              To account for variations in fuel prices and logistics industry costs, MailPlus applies a Fuel and Logistics Surcharge to Services and Extra Services, as defined in our{' '}
               <Link href="/terms" className="inline-link">
                 Terms and Conditions
               </Link>

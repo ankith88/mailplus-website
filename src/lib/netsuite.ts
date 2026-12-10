@@ -200,6 +200,7 @@ const NS_LPO_OWNER_URL =
 export interface NetSuiteLpoOwnerPayload {
   business_name?: string
   lpo_owner_name?: string
+  abn?: string
   email?: string
   phone_number?: string
   address1?: string
