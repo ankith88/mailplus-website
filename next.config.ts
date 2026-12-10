@@ -1,6 +1,34 @@
 import type { NextConfig } from "next";
 
+const cspReportOnly = [
+  "default-src 'self'",
+  "script-src 'self' 'unsafe-inline' https://maps.googleapis.com https://connect.facebook.net https://widget.reviews.io https://us-assets.i.posthog.com https://1048144.extforms.netsuite.com",
+  "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://assets.reviews.io",
+  "img-src 'self' data: blob: https:",
+  "font-src 'self' data: https://fonts.gstatic.com https://assets.reviews.io",
+  "connect-src 'self' https://maps.googleapis.com https://www.facebook.com https://connect.facebook.net https://*.reviews.io https://us.i.posthog.com https://us-assets.i.posthog.com https://prospectplus.com.au https://prospectplus.mailplus.com.au",
+  "frame-src 'self' https://prospectplus.com.au",
+  "frame-ancestors 'self'",
+  "base-uri 'self'",
+  "form-action 'self'",
+].join('; ');
+
 const nextConfig: NextConfig = {
+  async headers() {
+    return [
+      {
+        source: '/(.*)',
+        headers: [
+          { key: 'X-Content-Type-Options', value: 'nosniff' },
+          { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
+          { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
+          { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=(self)' },
+          { key: 'Strict-Transport-Security', value: 'max-age=63072000; includeSubDomains; preload' },
+          { key: 'Content-Security-Policy-Report-Only', value: cspReportOnly },
+        ],
+      },
+    ];
+  },
   async rewrites() {
     return [
       {

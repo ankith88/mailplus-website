@@ -24,8 +24,9 @@ function MessageYourOperatorContent() {
 
   // Verify parameters and fetch company details
   useEffect(() => {
+    const cleanCustomerId = customerid || ''
     const cleanEmail = loginemail || ''
-    if (!customerid || !cleanEmail) {
+    if (!cleanCustomerId || !cleanEmail) {
       setError('Invalid access parameters. Please check your link or contact support.')
       setLoading(false)
       return
@@ -33,7 +34,7 @@ function MessageYourOperatorContent() {
 
     async function fetchDetails() {
       try {
-        const res = await fetch(`/api/message-operator?customerid=${customerid}&loginemail=${encodeURIComponent(cleanEmail)}`)
+        const res = await fetch(`/api/message-operator?customerid=${encodeURIComponent(cleanCustomerId)}&loginemail=${encodeURIComponent(cleanEmail)}`)
         const data = await res.json()
 
         if (!res.ok) {

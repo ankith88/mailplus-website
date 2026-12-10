@@ -1,63 +1,91 @@
-import { NextResponse } from 'next/server';
+import { NextResponse } from 'next/server'
+import { getProspectPlusConfig } from '@/lib/prospectplus'
+import {
+  ApiValidationError,
+  asRequiredString,
+  isValidAuPostcode,
+  parseJsonBody,
+  validationErrorResponse,
+} from '@/lib/api-validation'
 
 interface CachedResponse {
-  data: any;
-  timestamp: number;
+  data: unknown
+  timestamp: number
 }
 
-const memoryCache = new Map<string, CachedResponse>();
-const CACHE_TTL_MS = 60 * 60 * 1000; // 1 hour TTL
+const memoryCache = new Map<string, CachedResponse>()
+const CACHE_TTL_MS = 60 * 60 * 1000 // 1 hour TTL
+const MAX_CACHE_ENTRIES = 500
+
+function setCacheEntry(key: string, data: unknown) {
+  const now = Date.now()
+  if (memoryCache.size >= MAX_CACHE_ENTRIES) {
+    for (const [k, entry] of memoryCache.entries()) {
+      if (now - entry.timestamp >= CACHE_TTL_MS) {
+        memoryCache.delete(k)
+      }
+    }
+    while (memoryCache.size >= MAX_CACHE_ENTRIES) {
+      const oldestKey = memoryCache.keys().next().value
+      if (!oldestKey) break
+      memoryCache.delete(oldestKey)
+    }
+  }
+  memoryCache.set(key, { data, timestamp: now })
+}
 
 export async function POST(request: Request) {
   try {
-    const body = await request.json();
-    const { postcode, city } = body || {};
+    const body = await parseJsonBody(request, 4_096)
+    const postcode = asRequiredString(body.postcode, 'postcode', 10)
+    const city = asRequiredString(body.city, 'city', 100)
 
-    const key = postcode && city ? `${String(postcode).trim()}_${String(city).trim().toUpperCase()}` : null;
-
-    if (key && memoryCache.has(key)) {
-      const cached = memoryCache.get(key)!;
-      if (Date.now() - cached.timestamp < CACHE_TTL_MS) {
-        return NextResponse.json(cached.data, {
-          headers: {
-            'Cache-Control': 'public, max-age=3600, s-maxage=3600, stale-while-revalidate=86400',
-            'X-Cache': 'HIT',
-          },
-        });
-      }
+    if (!isValidAuPostcode(postcode)) {
+      return NextResponse.json({ error: 'Invalid postcode format' }, { status: 400 })
     }
 
-    const response = await fetch('https://prospectplus.com.au/api/territory/check', {
+    const key = `${postcode}_${city.toUpperCase()}`
+    const cached = memoryCache.get(key)
+    if (cached && Date.now() - cached.timestamp < CACHE_TTL_MS) {
+      return NextResponse.json(cached.data, {
+        headers: {
+          'Cache-Control': 'public, max-age=3600, s-maxage=3600, stale-while-revalidate=86400',
+          'X-Cache': 'HIT',
+        },
+      })
+    }
+
+    const { apiUrl, apiKey } = getProspectPlusConfig()
+
+    const response = await fetch(`${apiUrl}/api/territory/check`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        'x-api-key': '454e75f843954875ccff72537d7702ba1ab6f65c',
+        'x-api-key': apiKey,
       },
-      body: JSON.stringify(body),
-    });
+      body: JSON.stringify({ postcode, city }),
+    })
 
-    const data = await response.json();
+    const data = await response.json()
 
     if (!response.ok) {
-      return NextResponse.json({ error: 'Failed to check territory', details: data }, { status: response.status });
+      console.error('Upstream territory check failed:', response.status, data)
+      return NextResponse.json({ error: 'Failed to check territory' }, { status: response.status })
     }
 
-    if (key) {
-      memoryCache.set(key, {
-        data,
-        timestamp: Date.now(),
-      });
-    }
+    setCacheEntry(key, data)
 
     return NextResponse.json(data, {
       headers: {
         'Cache-Control': 'public, max-age=3600, s-maxage=3600, stale-while-revalidate=86400',
         'X-Cache': 'MISS',
       },
-    });
+    })
   } catch (error) {
-    console.error('Error proxying territory check request:', error);
-    return NextResponse.json({ error: 'Internal server error' }, { status: 500 });
+    if (error instanceof ApiValidationError) {
+      return validationErrorResponse(error)
+    }
+    console.error('Error proxying territory check request:', error)
+    return NextResponse.json({ error: 'Internal server error' }, { status: 500 })
   }
 }
-
