@@ -74,10 +74,6 @@ export default function Page() {
                       <td>October 2026</td>
                       <td className="pct num-col">32.80%</td>
                     </tr>
-                    <tr>
-                      <td>September 2026</td>
-                      <td className="pct num-col">28.60%</td>
-                    </tr>
                   </tbody>
                 </table>
               </div>
