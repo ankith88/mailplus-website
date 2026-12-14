@@ -60,10 +60,14 @@ export default function Page() {
                     <tr className="current">
                       <td>
                         <span className="period-cell">
-                          <span>November 2026</span>
+                          <span>December 2026</span>
                           <span className="current-badge">Current</span>
                         </span>
                       </td>
+                      <td className="pct num-col">22.80%</td>
+                    </tr>
+                    <tr>
+                      <td>November 2026</td>
                       <td className="pct num-col">32.80%</td>
                     </tr>
                     <tr>
